@@ -1,5 +1,5 @@
 import unittest
-from geometric_lib/rectangle.py import area, perimeter 
+from geometric_lib.rectangle import area, perimeter
 
 
 class RectangleTestCase(unittest.TestCase):
@@ -24,12 +24,12 @@ class RectangleTestCase(unittest.TestCase):
     def test_area_negative_raises(self):
         """Проверяет отклонение отрицательной стороны при расчёте площади."""
         with self.assertRaises(ValueError):
-            rectangle.area(-4, 6)
+            area(-4, 6)
 
     def test_area_invalid_type(self):
         """Проверяет обработку строкового аргумента при расчёте площади."""
         with self.assertRaises(TypeError):
-            rectangle.area("a", 3)
+            area("a", 3)
 
     def test_perimeter_positive(self):
         """Проверяет вычисление периметра прямоугольника с положительными целыми сторонами."""
@@ -46,13 +46,13 @@ class RectangleTestCase(unittest.TestCase):
     def test_perimeter_negative_raises(self):
         """Проверяет отклонение отрицательной стороны при расчёте периметра."""
         with self.assertRaises(ValueError):
-            rectangle.perimeter(-4, 6)
+            perimeter(-4, 6)
 
     def test_perimeter_invalid_type(self):
         """Проверяет обработку строковых аргументов при расчёте периметра."""
         with self.assertRaises(TypeError):
-            rectangle.perimeter("4", "6")
+            perimeter("4", "6")
 
 
-if name == "main":
+if __name__ == "__main__":
     unittest.main()

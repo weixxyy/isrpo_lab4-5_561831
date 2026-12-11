@@ -12,6 +12,8 @@ def area(a: float, h: float) -> float:
         Пример вызова:
             area(1, 1) -> 0.5
     '''
+    if a < 0 or h < 0:
+        raise ValueError("Размеры должны быть неотрицательными")
     return a * h / 2
 
 def perimeter(a: float, b: float, c: float) -> float:
@@ -29,4 +31,9 @@ def perimeter(a: float, b: float, c: float) -> float:
     Пример вызова:
         perimetr(1, 1, 1) -> 3.0
     '''
+    if a < 0 or b < 0 or c < 0:
+        raise ValueError("Размеры должны быть неотрицательными")
+    shortest, middle, longest = sorted((a, b, c))
+    if shortest + middle < longest:
+        raise ValueError("Сумма двух сторон меньше третьей")
     return a + b + c

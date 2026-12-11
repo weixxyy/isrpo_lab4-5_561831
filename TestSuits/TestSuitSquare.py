@@ -1,6 +1,6 @@
 import unittest
 
-from geometric_lib/square.py import area, perimeter
+from geometric_lib.square import area, perimeter
 
 
 class SquareTestCase(unittest.TestCase):
@@ -21,12 +21,12 @@ class SquareTestCase(unittest.TestCase):
     def test_area_negative_raises(self):
         """Проверяет отклонение отрицательной стороны при расчёте площади."""
         with self.assertRaises(ValueError):
-            square.area(-5)
+            area(-5)
 
     def test_area_invalid_type(self):
         """Проверяет обработку строкового аргумента при расчёте площади."""
         with self.assertRaises(TypeError):
-            square.area("5")
+            area("5")
 
     def test_perimeter_positive(self):
         """Проверяет вычисление периметра квадрата при положительной целой стороне."""
@@ -43,13 +43,13 @@ class SquareTestCase(unittest.TestCase):
     def test_perimeter_negative_raises(self):
         """Проверяет отклонение отрицательной стороны при расчёте периметра."""
         with self.assertRaises(ValueError):
-            square.perimeter(-5)
+            perimeter(-5)
 
     def test_perimeter_invalid_type(self):
         """Проверяет обработку строкового аргумента при расчёте периметра."""
         with self.assertRaises(TypeError):
-            square.perimeter("5")
+            perimeter("5")
 
 
-if name == "main":
+if __name__ == "__main__":
     unittest.main()

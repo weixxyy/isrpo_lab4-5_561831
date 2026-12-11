@@ -14,6 +14,8 @@ def area(r: float) -> float:
     Пример вызова:
         area(1) -> 3,1415...
     '''
+    if r < 0:
+        raise ValueError("Размеры должны быть неотрицательными")
     return math.pi * r * r
 
 
@@ -30,5 +32,7 @@ def perimeter(r: float) -> float:
     Пример вызова:
         area(0.5) -> 3,1415...
     '''
+    if r < 0:
+        raise ValueError("Размеры должны быть неотрицательными")
     return 2 * math.pi * r
 

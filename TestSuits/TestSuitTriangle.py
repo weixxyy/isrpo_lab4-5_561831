@@ -1,7 +1,6 @@
-python 
 import unittest
 
-from geometric_lib/trinagle.py import area, perimeter
+from geometric_lib.triangle import area, perimeter
 
 
 class TriangleTestCase(unittest.TestCase):
@@ -22,12 +21,12 @@ class TriangleTestCase(unittest.TestCase):
     def test_area_negative_raises(self):
         """Проверяет отклонение отрицательного основания при расчёте площади."""
         with self.assertRaises(ValueError):
-            triangle.area(-6, 4)
+            area(-6, 4)
 
     def test_area_invalid_type(self):
         """Проверяет обработку строкового аргумента при расчёте площади."""
         with self.assertRaises(TypeError):
-            triangle.area("6", 4)
+            area("6", 4)
 
     def test_perimeter_positive(self):
         """Проверяет вычисление периметра треугольника с корректными целыми сторонами."""
@@ -57,5 +56,5 @@ class TriangleTestCase(unittest.TestCase):
             perimeter("3", "4", "5")
 
 
-if name == "main":
+if __name__ == "__main__":
     unittest.main()
